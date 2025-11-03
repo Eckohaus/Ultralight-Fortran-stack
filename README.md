@@ -61,8 +61,8 @@ The deployment workflow (`.github/workflows/deploy.yml`) automatically:
 ## Current Status
 
 - Calculator is fully working at:  
-  - [http://ded-beat-boutique.com](http://ded-beat-boutique.com)  
-  - [http://www.ded-beat-boutique.com](http://www.ded-beat-boutique.com)
+  - [ded-beat-boutique.com](https://ded-beat-boutique.com)  
+  - [www.ded-beat-boutique.com](https://www.ded-beat-boutique.com)
 - Static frontend only; Fortran integration is not yet implemented.
 - Repository and workflow demonstrate a **pure GitHub-contained CI/CD deployment**.
 
