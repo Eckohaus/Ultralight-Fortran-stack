@@ -18,3 +18,7 @@ ultralight
 *.swp
 .vscode/
 *.sublime-workspace
+
+# Ensure frontend directory is included for GitHub Pages
+!frontend/
+!frontend/**
