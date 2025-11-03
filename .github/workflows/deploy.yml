@@ -20,7 +20,7 @@ jobs:
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
-          personal_token: ${{ secrets.PAT_TOKEN_ULTRALIGHT_FORTRAN }}
+          personal_token: ${{ secrets.PAT_TOKEN_ULTRALIGHT_FORTRAN_V1 }}
           publish_dir: ./frontend
           publish_branch: gh-pages
           cname: ded-beat-boutique.com
