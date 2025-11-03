@@ -16,11 +16,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # ensure full repo history and directory visibility
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.PAT_TOKEN_ULTRALIGHT_FORTRAN_V1 }}
-          publish_dir: ./frontend
+          publish_dir: frontend
           publish_branch: gh-pages
           cname: ded-beat-boutique.com
+          keep_files: true
+          allow_empty_commit: true
