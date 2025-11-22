@@ -24,13 +24,13 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Set up Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact (root of repo)
+      - name: Upload artifact (frontend folder)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./
+          path: ./frontend
 
       - name: Deploy Pages
         id: deployment
