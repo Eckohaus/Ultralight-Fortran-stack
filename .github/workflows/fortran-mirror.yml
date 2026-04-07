@@ -25,7 +25,7 @@ jobs:
         with:
           repository: Eckohaus-Indonesia/Ultralight-Fortran-stack-v2
           path: dest-repo
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.ORG_MIRROR_TOKEN }}
           fetch-depth: 1
 
       - name: Mirror Repository and Inject CNAME
