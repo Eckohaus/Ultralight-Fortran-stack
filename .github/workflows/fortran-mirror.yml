@@ -45,4 +45,4 @@ jobs:
           git commit -m "build(fortran): mirror latest stack and apply org CNAME" || echo "No changes to sync"
           
           # Push to the org repository (adjust 'main' to 'master' if the org repo uses master)
-          git push origin main
+          git push origin release
