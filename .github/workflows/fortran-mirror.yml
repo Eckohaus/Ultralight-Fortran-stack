@@ -1,0 +1,48 @@
+name: Fortran Stack Mirror
+
+on:
+  push:
+    branches: [ main ] # Assuming personal repo uses main
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  mirror-to-org:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Personal Source
+        uses: actions/checkout@v4
+        with:
+          repository: Eckohaus/Ultralight-Fortran-stack
+          path: source-repo
+          token: ${{ secrets.PAT_TOKEN }} # Ensure your Personal Access Token is mapped here
+          fetch-depth: 1
+
+      - name: Checkout Org Destination
+        uses: actions/checkout@v4
+        with:
+          repository: Eckohaus-Indonesia/Ultralight-Fortran-stack-v2
+          path: dest-repo
+          token: ${{ secrets.PAT_TOKEN }}
+          fetch-depth: 1
+
+      - name: Mirror Repository and Inject CNAME
+        run: |
+          # 1. Sync all files, deleting destination files that no longer exist in source
+          rsync -av --delete --exclude='.git' --exclude='.github' source-repo/ dest-repo/
+          
+          # 2. Inject the custom domain CNAME for the organization's GitHub Pages
+          echo "eckohaus.com" > dest-repo/CNAME
+
+      - name: Commit and Push to Org
+        run: |
+          cd dest-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "build(fortran): mirror latest stack and apply org CNAME" || echo "No changes to sync"
+          
+          # Push to the org repository (adjust 'main' to 'master' if the org repo uses master)
+          git push origin main
