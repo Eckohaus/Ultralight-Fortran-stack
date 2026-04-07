@@ -17,7 +17,7 @@ jobs:
         with:
           repository: Eckohaus/Ultralight-Fortran-stack
           path: source-repo
-          token: ${{ secrets.PAT_TOKEN }} # Ensure your Personal Access Token is mapped here
+          token: ${{ secrets.ORG_MIRROR_TOKEN }} # Ensure your Personal Access Token is mapped here
           fetch-depth: 1
 
       - name: Checkout Org Destination
