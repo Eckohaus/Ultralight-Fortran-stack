@@ -1,12 +1,16 @@
-name: Fortran Stack Mirror
+name: Fortran Org Repository Mirror
 
 on:
   push:
-    branches: [ main ] # Assuming personal repo uses main
+    branches:
+      - main
+      - master
+      - release
   workflow_dispatch:
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+# Satisfy CodeQL security requirements
+permissions:
+  contents: read
 
 jobs:
   mirror-to-org:
@@ -17,7 +21,7 @@ jobs:
         with:
           repository: Eckohaus/Ultralight-Fortran-stack
           path: source-repo
-          token: ${{ secrets.ORG_MIRROR_TOKEN }} # Ensure your Personal Access Token is mapped here
+          token: ${{ secrets.ORG_MIRROR_TOKEN }}
           fetch-depth: 1
 
       - name: Checkout Org Destination
@@ -33,8 +37,9 @@ jobs:
           # 1. Sync all files, deleting destination files that no longer exist in source
           rsync -av --delete --exclude='.git' --exclude='.github' source-repo/ dest-repo/
           
-          # 2. Inject the custom domain CNAME for the organization's GitHub Pages
-          echo "eckohaus.com" > dest-repo/CNAME
+          # 2. Safely inject the custom domain into the frontend payload
+          mkdir -p dest-repo/frontend
+          echo "eckohaus.com" > dest-repo/frontend/CNAME
 
       - name: Commit and Push to Org
         run: |
@@ -42,7 +47,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "build(fortran): mirror latest stack and apply org CNAME" || echo "No changes to sync"
+          git commit -m "build(fortran): mirror latest stack and embed org CNAME in frontend" || echo "No changes to sync"
           
-          # Push to the org repository (adjust 'main' to 'master' if the org repo uses master)
           git push origin release
