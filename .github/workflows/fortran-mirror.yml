@@ -8,7 +8,6 @@ on:
       - release
   workflow_dispatch:
 
-# Satisfy CodeQL security requirements
 permissions:
   contents: read
 
@@ -37,7 +36,11 @@ jobs:
           # 1. Sync all files, deleting destination files that no longer exist in source
           rsync -av --delete --exclude='.git' --exclude='.github' source-repo/ dest-repo/
           
-          # 2. Safely inject the custom domain into the frontend payload
+          # 2. Bulletproof Domain Injection
+          # Place CNAME in root to satisfy standard branch deployments
+          echo "eckohaus.com" > dest-repo/CNAME
+          
+          # Place CNAME in frontend to satisfy GitHub Actions payload deployments
           mkdir -p dest-repo/frontend
           echo "eckohaus.com" > dest-repo/frontend/CNAME
 
@@ -47,6 +50,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "build(fortran): mirror latest stack and embed org CNAME in frontend" || echo "No changes to sync"
+          git commit -m "build(fortran): mirror latest stack and bulletproof CNAME routing" || echo "No changes to sync"
           
           git push origin release
